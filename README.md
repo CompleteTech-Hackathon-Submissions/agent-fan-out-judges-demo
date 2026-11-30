@@ -1,3 +1,5 @@
+![Icon of a blue circle with three lines fanning out to three circles, the middle circle filled with gold](docs/images/banner.png)
+
 # Hackathon Opportunity Radar seed
 
 This is a clean target repository seed, not a completed application. The architecture task creates the API contract, shared types, integration shell, and acceptance tests before parallel coding begins.
