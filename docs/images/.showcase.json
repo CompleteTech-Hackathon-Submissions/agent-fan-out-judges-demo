@@ -1,0 +1,68 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "fingerprint": "cb89274bacaa440afaacb537733155c20410493f7f4ef5d9320453bca4f91db8",
+ "inputs": {
+  "description": "",
+  "icon_sha256": "5a97add1467b8270524e08a9e04dd0cd24068d1057c0cd46800a5fb6f4171422",
+  "language": "TypeScript",
+  "license": null,
+  "override_sha256": null,
+  "owner": "CompleteTech-Hackathon-Submissions",
+  "repo": "agent-fan-out-judges-demo",
+  "topics": [],
+  "type": "workspace",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 139231,
+   "chips": [
+    {
+     "box": [
+      520,
+      238.6,
+      129.8,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "TypeScript"
+    },
+    {
+     "box": [
+      661.8,
+      238.6,
+      162.5,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Agent fan-out"
+    },
+    {
+     "box": [
+      836.4,
+      238.6,
+      99.5,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Judges"
+    }
+   ],
+   "fingerprint": "cb89274bacaa440afaacb537733155c20410493f7f4ef5d9320453bca4f91db8",
+   "icon_source": "cli",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1453559091,
+   "scale": 2,
+   "sha256": "75c6c6439d2bdd50532d149ac5edad28f22f8f0f731f17c7686541e0aadbb122"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
