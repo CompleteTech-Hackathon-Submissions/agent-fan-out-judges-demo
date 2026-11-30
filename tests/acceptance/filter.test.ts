@@ -21,13 +21,17 @@ test('mode and eligibility combinations use AND, preserve order and do not mutat
 
 test('after includes UTC midnight, handles offsets and excludes earlier or invalid deadlines', () => {
   const events = [
-    fixture('before', 'online', 'open', '2026-11-11T23:59:59Z'),
+    fixture('one-millisecond-before', 'online', 'open', '2026-11-11T23:59:59.999Z'),
     fixture('equal', 'online', 'open', '2026-11-12T00:00:00Z'),
+    fixture('equal-positive-offset', 'online', 'open', '2026-11-12T01:00:00+01:00'),
+    fixture('equal-negative-offset', 'online', 'open', '2026-11-11T23:00:00-01:00'),
     fixture('offset-before', 'online', 'open', '2026-11-12T00:30:00+01:00'),
     fixture('offset-after', 'online', 'open', '2026-11-11T23:30:00-01:00'),
     fixture('invalid', 'online', 'open', 'not-a-date'),
   ];
-  expect(ids(filterEvents(events, { after: '2026-11-12' }))).toEqual(['equal', 'offset-after']);
+  expect(ids(filterEvents(events, { after: '2026-11-12' }))).toEqual([
+    'equal', 'equal-positive-offset', 'equal-negative-offset', 'offset-after',
+  ]);
 });
 
 test('uncertain fields are excluded only when constrained; supplied unknowns stay unknown', () => {

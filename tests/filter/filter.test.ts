@@ -10,13 +10,6 @@ function event(deadline: string | null): RadarEvent {
   return result;
 }
 
-test('inclusive UTC boundary handles both offset directions and milliseconds', () => {
-  const values = ['2026-11-11T23:59:59.999Z', '2026-11-12T00:00:00Z',
-    '2026-11-12T01:00:00+01:00', '2026-11-11T23:00:00-01:00', '2026-11-12T00:01:00+01:00'];
-  const events = values.map(event);
-  expect(filterEvents(events, { after: '2026-11-12' })).toEqual(events.slice(1, 4));
-});
-
 test('invalid or uncertain deadlines never fall back to event dates', () => {
   for (const value of [null, '', 'November 12, 2026', '2026-02-30T00:00:00Z',
     '2026-11-12T24:01:00Z', '2026-11-12T00:00:00', '2026-11-12T00:00:00+25:00']) {
