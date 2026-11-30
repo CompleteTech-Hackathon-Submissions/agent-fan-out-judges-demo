@@ -50,13 +50,26 @@ test('events awaits injected filtering, passes combined options and returns run 
   }
 });
 
-test('invalid filters return 400 without filtering; unknown API paths return 404', async () => {
-  const app = createApi(dataset, forbiddenFilter);
-  for (const query of ['mode=remote', 'mode=', 'eligibility=everyone', 'after=2026-02-30',
-    'after=2026-2-01', 'after=nope', 'mode=online&mode=hybrid', 'extra=yes']) {
+test('invalid filters and unknown API paths fail before filtering', async () => {
+  let filterCalls = 0;
+  const app = createApi(dataset, () => {
+    filterCalls++;
+    return dataset.events;
+  });
+  for (const query of [
+    'mode=remote', 'mode=', 'eligibility=all', 'eligibility=', 'after=',
+    'after=1900-02-29', 'after=2026-04-31', 'after=2026-13-01', 'after=2026-2-01',
+    'after=2026-01-01T00:00:00Z', 'mode=online&mode=hybrid',
+    'eligibility=open&eligibility=open', 'after=2026-01-01&after=2026-01-01', 'extra=yes',
+  ]) {
     const response = await app.request(`/api/events?${query}`);
     expect(response.status, query).toBe(400);
     expect(await response.json()).toEqual({ error: expect.any(String) });
   }
-  expect((await app.request('/api/absent')).status).toBe(404);
+  for (const path of ['/api/absent', '/api/events/absent', '/api/events/absent/extra']) {
+    const response = await app.request(path);
+    expect(response.status, path).toBe(404);
+    expect(await response.json()).toEqual({ error: expect.any(String) });
+  }
+  expect(filterCalls).toBe(0);
 });
